@@ -1,0 +1,33 @@
+model:
+  conv_channels: [32, 64]
+  hidden: 128
+  dropout: 0.1
+
+optim:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+train:
+  batch_size: 128
+  epochs: 5
+  log_interval: 100
+  num_workers: 2
+  pin_memory: true
+
+data:
+  data_dir: data
+  mean: [0.1307]
+  std: [0.3081]
+
+runtime:
+  seed: 42
+  device: auto
+  output_dir: runs/mnist
+  save_best: true
+
+wandb:
+  project: mnist
+  entity: null
+  run_name: mnist-cnn
+  mode: online
