@@ -1,7 +1,12 @@
 model:
-  conv_channels: [32, 64]
-  hidden: 128
+  type: mlp
+  hidden_layers: [256, 128]
   dropout: 0.1
+# model:
+#   type: cnn
+#   conv_channels: [32, 64]
+#   hidden: 128
+#   dropout: 0.1
 
 optim:
   name: adamw
@@ -21,7 +26,7 @@ data:
   std: [0.3081]
 
 runtime:
-  seed: 42
+  seeds: [42, 43, 44, 45, 46]
   device: auto
   output_dir: runs/mnist
   save_best: true
